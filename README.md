@@ -1,20 +1,21 @@
-# Nan Sheng personal website
+# Nan Sheng's academic website
 
-Compact Stanford/jemdoc-style static website for `nansheng.me`.
+GitHub Pages publishes the root of `main` at [nansheng.me](https://nansheng.me/). The HTML pages, `jemdoc.css`, and `img/` make up the static site. The public CV is `cv.pdf`.
 
-This package contains:
-- `index.html`
-- `research.html`
-- `papers.html`
-- `teaching.html`
-- `jemdoc.css`
-- `cv.pdf`
-- `img/`
+## Local preview
 
-Deploy with the local helper script:
+From the repository root, run `python3 -m http.server` and open `http://localhost:8000`.
 
-```bash
-./deploy_nansheng_me_only.sh ~/Downloads/nansheng_stanford_site_simple_v34.zip
+## CV
+
+Edit `cv/main.tex` and build it with pdfLaTeX, `latexmk`, and [moderncv 2.4.1](https://github.com/moderncv/moderncv/releases/tag/v2.4.1). The package was prepared with TeX Live 2024.
+
+```sh
+bash cv/build.sh
 ```
 
-The Stanford page can remain a permanent redirect to `https://nansheng.me/`.
+Review `cv/build/main.pdf` before replacing the published `cv.pdf` at the repository root. Git ignores the build directory.
+
+## Publishing
+
+Push reviewed changes to `main`, then confirm the GitHub Pages deployment and check the updated public URLs.
